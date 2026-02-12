@@ -1,3 +1,5 @@
+from app.utils.function_logging import log_function
+
 class GCDRepository:
     # dictanary for string to integer
     string_to_number_dict = {
@@ -20,6 +22,7 @@ class GCDRepository:
 
     # converts input number string to integer
     @classmethod
+    @log_function
     def word_to_num(cls, num: str) -> int :
         i = 0
         value = 0
@@ -42,6 +45,7 @@ class GCDRepository:
     
     # converts integer result to string
     @classmethod
+    @log_function
     def num_to_word(cls, num : int) -> str:
         ans = ''
         while num : 
