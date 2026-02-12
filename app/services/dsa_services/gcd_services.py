@@ -1,0 +1,16 @@
+from app.utils.dsa_helpers.gcd_helpers import GCDRepository 
+
+class GCDServices:
+    def __init__(self):
+        self.repo = GCDRepository()
+
+    def compute(self, payload):
+        num1 = self.repo.word_to_num(payload.num1)
+        num2 = self.repo.word_to_num(payload.num2)
+        result = self._gcd(num1, num2)
+        return {"result": self.repo.num_to_word(result)}
+
+    def _gcd(self, a: int, b: int) -> int:
+        if b == 0:
+            return a
+        return self._gcd(b, a % b)
