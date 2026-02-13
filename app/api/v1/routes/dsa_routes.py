@@ -1,9 +1,18 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from app.services.dsa_services.gcd_services import GCDServices
-from app.api.v1.schemas.dsa_schemas import GCDRequest, GCDResponce
+from app.services.dsa_services.parentheses_services import ParenthesesGenerator
+from app.api.v1.schemas.dsa_schemas import GCDRequest, GCDResponce, ParenthesesRequest, ParenthesesResponse
 
 dsa_router = APIRouter() 
     
 @dsa_router.post("/dsa/gcd", response_model=GCDResponce)
 def compute_gcd(payload: GCDRequest):
+    if payload.num1 == "" or payload.num2 == "" : 
+        raise HTTPException(status_code=400, detail = "Invalid input it must not be empty!!!")
     return GCDServices().compute(payload)
+
+@dsa_router.post("dsa/parentheses", response_model= ParenthesesResponse)
+def generate_parenthese(payload : ParenthesesRequest):
+    if payload.n < 0 : 
+        raise HTTPException(status_code=400, detail = "Invalid input it must not be non negetive and integer!!!")
+    return ParenthesesGenerator().generate_parentheses(payload)

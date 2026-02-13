@@ -4,5 +4,14 @@ class GCDRequest(BaseModel) :
     num1 : str 
     num2 : str
 
+
 class GCDResponce(BaseModel):
     result : str
+
+
+class ParenthesesRequest(BaseModel):
+    n : int 
+
+
+class ParenthesesResponse(BaseModel):
+    combinations : list[str]
