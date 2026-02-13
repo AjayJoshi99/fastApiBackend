@@ -1,4 +1,6 @@
+from fastapi import FastAPI, HTTPException
 from app.utils.function_logging import log_function
+
 
 class GCDRepository:
     # dictanary for string to integer
@@ -40,7 +42,7 @@ class GCDRepository:
                 else : 
                     raise Exception("You entered invalid input.")
         except Exception as e:
-            return -1
+            raise HTTPException(status_code=400, detail = "Invalid input !!!")
         return value
     
     # converts integer result to string
