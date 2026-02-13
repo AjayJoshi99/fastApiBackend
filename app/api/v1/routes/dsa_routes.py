@@ -12,12 +12,12 @@ def compute_gcd(payload: GCDRequest):
         raise HTTPException(status_code=400, detail = "Invalid input it must not be empty!!!")
     return GCDServices().compute(payload)
 
-@dsa_router.post("dsa/parentheses", response_model= ParenthesesResponse)
+@dsa_router.post("/dsa/parentheses", response_model= ParenthesesResponse)
 def generate_parenthese(payload : ParenthesesRequest):
     if payload.n < 0 : 
         raise HTTPException(status_code=400, detail = "Invalid input it must not be non negetive and integer!!!")
     return ParenthesesGenerator().generate_parentheses(payload)
 
-@dsa_router.post("dsa/anagrams", response_model= GroupAnagramResponse)
+@dsa_router.post("/dsa/anagrams", response_model= GroupAnagramResponse)
 def group_anagram(payload : GroupAnagramRequest) : 
     return GroupAnagram().separate_anagram(payload)
