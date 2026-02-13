@@ -1,4 +1,3 @@
-from fastapi import HTTPException
 from app.utils.function_logging import log_function
 
 class ParenthesesGenerator :

@@ -15,3 +15,11 @@ class ParenthesesRequest(BaseModel):
 
 class ParenthesesResponse(BaseModel):
     combinations : list[str]
+
+
+class GroupAnagramRequest(BaseModel):
+    words : list[str]
+
+
+class GroupAnagramResponse(BaseModel):
+    groups : list[list[str]]
