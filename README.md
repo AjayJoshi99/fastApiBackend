@@ -1,14 +1,25 @@
 
  ### Project setup
 
-    git clone https://github.com/ajay-joshi-python-ak/Backend_assignment.git 
+    git clone https://github.com/ajay-joshi-python-ak/Backend_assignment.git
+    cd Backend_assignment
 
-*** run below command for execution :*** 
+    python3 -m venv venv
+    source venv/bin/activate
+
+    pip install -r requirements.txt
+
+### Run Server
 
     uvicorn app.main:app --reload
 
+Server runs at:
 
-DSA Endpoint : 
+    http://127.0.0.1:8000
+    http://127.0.0.1:8000/docs
+
+
+## DSA Endpoint : 
 
 ### **Question 1 :** Write a program for computing GCD of 2 numbers with optimal data structures and less time-consuming.
 
