@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 from app.main import app
 
-# python -m pytest tests/test_main.py -v -W ignore
+# python -m pytest tests/test_DSA.py -v -W ignore
 
 client = TestClient(app)
 
