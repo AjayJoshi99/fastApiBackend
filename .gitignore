@@ -1,3 +1,5 @@
 venv/
 app/logs
 *__pycache__
+app.db
+/app.db
