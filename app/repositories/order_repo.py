@@ -6,15 +6,17 @@ from app.db.models.order_item import OrderItem
 
 
 class OrderRepository:
+    def __init__(self, db: Session):
+        self.db = db
 
-    def create_order(self, db: Session, customer_id: int, store_id: int):
+    def create_order(self, customer_id: int, store_id: int):
         order = Order(customer_id=customer_id, store_id=store_id)
-        db.add(order)
-        db.flush()
+        self.db.add(order)
+        self.db.flush()
         return order
 
-    def get_inventory(self, db: Session, store_id: int, product_id: int):
-        return db.query(Inventory).filter_by(
+    def get_inventory(self, store_id: int, product_id: int):
+        return self.db.query(Inventory).filter_by(
             store_id=store_id,
             product_id=product_id
         ).first()
@@ -22,13 +24,13 @@ class OrderRepository:
     def reduce_stock(self, inventory, quantity):
         inventory.quantity -= quantity
 
-    def create_order_item(self, db: Session, order_id, product_id, quantity):
+    def create_order_item(self, order_id, product_id, quantity):
         item = OrderItem(
             order_id=order_id,
             product_id=product_id,
             quantity=quantity
         )
-        db.add(item)
+        self.db.add(item)
 
-    def get_product(self, db: Session, product_id: int):
-        return db.query(Product).filter_by(product_id=product_id).first()
+    def get_product(self, product_id: int):
+        return self.db.query(Product).filter_by(product_id=product_id).first()

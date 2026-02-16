@@ -1,12 +1,15 @@
-from app.repositories.customer_repo import create_customer, get_all_customers
+from app.repositories.customer_repo import CustomerRepository
 from app.utils.function_logging import log_function
 
+class CustomerService:
+    def __init__(self, db):
+        self.db = db
+        self.repo = CustomerRepository(self.db)
 
-@log_function
-def create_customer_service(db, customer_data):
-    return create_customer(db, customer_data)
+    @log_function
+    def create_customer(self, customer_data):
+        return self.repo.create_customer(customer_data)
 
-
-@log_function
-def list_customers_service(db):
-    return get_all_customers(db)
+    @log_function
+    def get_all_customers(self):
+        return self.repo.get_all_customers()
