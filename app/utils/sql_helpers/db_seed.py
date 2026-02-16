@@ -1,10 +1,14 @@
 import random
 from decimal import Decimal
 from sqlalchemy.orm import Session
-from app.db.models import (
-    Store, Employee, Supplier, Product,
-    Customer, Inventory, Order, OrderItem
-)
+from app.db.models.store import Store
+from app.db.models.employee import Employee
+from app.db.models.supplier import Supplier
+from app.db.models.product import Product
+from app.db.models.customer import Customer
+from app.db.models.inventory import Inventory
+from app.db.models.order import Order
+from app.db.models.order_item import OrderItem
 from app.utils.function_logging import log_function
 
 

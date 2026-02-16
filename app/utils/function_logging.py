@@ -20,7 +20,7 @@ logger.addHandler(file_handler)
 def log_function(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        logger.info(f"Function Start: {func.__name__} | Args: {args[1] if len(args)>1 else " "}")
+        logger.info(f"Function Start: {func.__name__} | Args: {args[1] if len(args)>1 else ' '}")
         try:
             result = func(*args, **kwargs)
             logger.info(f"Function Success: {func.__name__} | Result: {result}")

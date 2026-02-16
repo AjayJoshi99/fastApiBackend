@@ -5,6 +5,9 @@ from sqlalchemy import (
 from app.db.database_connection import Base
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
+from app.db.models.employee import Employee
+from app.db.models.inventory import Inventory
+from app.db.models.order import Order
 
 
 class Store(Base):
