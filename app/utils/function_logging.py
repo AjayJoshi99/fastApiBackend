@@ -6,7 +6,7 @@ from pathlib import Path
 log_file = Path("app/logs/all_logs.txt")
 log_file.parent.mkdir(parents=True, exist_ok=True)
 
-# 1. Configure the shared logger
+# Configure the shared logger
 logger = logging.getLogger("app_logger")
 logger.setLevel(logging.INFO)
 
@@ -16,11 +16,11 @@ formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
 file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
-# 2. Define the Function Logger Decorator
+# Define the Function Logger Decorator
 def log_function(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        logger.info(f"Function Start: {func.__name__} | Args: {args[1]}")
+        logger.info(f"Function Start: {func.__name__} | Args: {args[1] if len(args)>1 else " "}")
         try:
             result = func(*args, **kwargs)
             logger.info(f"Function Success: {func.__name__} | Result: {result}")
