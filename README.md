@@ -18,6 +18,9 @@ Server runs at:
     http://127.0.0.1:8000
     http://127.0.0.1:8000/docs
 
+### Run DSA tests
+
+    python -m pytest tests/test_DSA.py -v -W ignore
 
 ## DSA Endpoint : 
 
