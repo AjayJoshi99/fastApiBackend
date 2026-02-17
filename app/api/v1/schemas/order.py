@@ -1,12 +1,14 @@
 from pydantic import BaseModel, Field
+import random
 from typing import List
 from datetime import datetime
 from decimal import Decimal
 from app.api.v1.schemas.order_item import OrderItemCreate, OrderItemResponse
 
+
 class OrderCreate(BaseModel):
-    store_id: int = Field(..., gt=0)
-    customer_id: int = Field(..., gt=0)
+    store_id: int =  random.randint(1, 2)
+    customer_id: int = random.randint(1, 4)
     items: List[OrderItemCreate]
 
 
