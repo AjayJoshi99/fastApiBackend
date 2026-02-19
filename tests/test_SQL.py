@@ -21,14 +21,6 @@ SessionLocal = sessionmaker(
     bind=engine
 )
 
-@pytest.fixture()
-def mocked_get_db():
-    db: Session = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
 client = TestClient(app)
 
 @pytest.fixture(autouse=True)
@@ -69,6 +61,7 @@ def test_create_customer():
     assert response.status_code == 200
     result = response.json()
     assert result['customer_name'] == "testUser"
+    assert result['phone_number'] == "9876543210"
 
 
 def test_get_customer():
