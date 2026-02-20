@@ -22,6 +22,10 @@ Server runs at:
 
     python -m pytest tests/test_DSA.py -v -W ignore
 
+### Run SQL tests
+
+    python -m pytest tests/test_SQL.py -v -W ignore
+
 ## DSA Endpoint : 
 
 ### **Question 1 :** Write a program for computing GCD of 2 numbers with optimal data structures and less time-consuming.
