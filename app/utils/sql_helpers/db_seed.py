@@ -9,10 +9,8 @@ from app.db.models.customer import Customer
 from app.db.models.inventory import Inventory
 from app.db.models.order import Order
 from app.db.models.order_item import OrderItem
-from app.utils.function_logging import log_function
 
 
-@log_function
 def seed_db(db: Session):
     # Prevent duplicate seeding
     if db.query(Store).first():

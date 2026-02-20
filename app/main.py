@@ -17,13 +17,12 @@ app.include_router(analytical_routes.router, prefix="/api/v1")
 
 @app.get('/')
 def test_route():
-    return { "message" : "App works fine" } 
-
-
-@app.on_event("startup")
-def startup_event():
     db = SessionLocal()
     try:
             seed_db(db)
     finally:
         db.close()
+    return { "message" : "App works fine" } 
+
+
+    
