@@ -1,11 +1,7 @@
 from pathlib import Path 
 
 def get_file_path():
-    
-    script_dir = Path(__file__).parent
-    file_path = script_dir.parent.parent / "storage" / "system.log"
-
-    return file_path
+    return Path("app/storage/system.log")
 
 
 def get_file():

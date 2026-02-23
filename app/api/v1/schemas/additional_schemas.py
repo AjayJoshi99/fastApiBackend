@@ -17,3 +17,14 @@ class AppendMesssageResponse(BaseModel):
 class ReadLogResponse(BaseModel):
         total_line_returned : int 
         log_list : List[str]
+
+
+class MultithreadingRequest(BaseModel):
+        message : List[str]
+
+  
+class MultithreadingResponse(BaseModel):
+        no_of_messasge : int 
+        unique_thread_count : int 
+        execution_time : float
+

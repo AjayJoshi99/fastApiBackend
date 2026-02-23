@@ -14,3 +14,4 @@ def execution_time(func):
         exec_time = finish - start
         return { "total_size": size  ,"execution_time" : exec_time}
     return wrapper
+
