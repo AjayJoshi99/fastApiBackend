@@ -1,9 +1,11 @@
 import time
 import os
-from pathlib import Path
+from functools import wraps
 from .return_file import get_file_path
 
+# To calculate time for append log endpoints
 def execution_time(func):
+    @wraps(func)
     def wrapper(message: str):
         start = time.perf_counter()
         func(message)

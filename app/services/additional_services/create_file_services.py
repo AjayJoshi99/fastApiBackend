@@ -1,8 +1,11 @@
 import os
+from app.utils.function_logging import log_function
 
 class createFile:
+    """ This Class create new file if does not exists"""
     
     @staticmethod
+    @log_function
     def create_file():
         if os.path.exists("app/storage/system.log") : 
             return {"message" : "File already exists"}

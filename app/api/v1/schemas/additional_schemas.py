@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from typing import List
 
+
 class CreateFileResponse(BaseModel):
         message : str 
 
@@ -19,6 +20,14 @@ class ReadLogResponse(BaseModel):
         log_list : List[str]
 
 
+class SyncResponse(BaseModel):
+        message : str 
+
+
+class AsyncResponse(BaseModel):
+        message : str 
+
+
 class MultithreadingRequest(BaseModel):
         message : List[str]
 
@@ -28,3 +37,8 @@ class MultithreadingResponse(BaseModel):
         unique_thread_count : int 
         execution_time : float
 
+
+class MultiprocessResponse(BaseModel):
+        total_prime : int 
+        process_used : int 
+        execution_time : float 

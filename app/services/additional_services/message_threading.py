@@ -1,12 +1,15 @@
 import concurrent.futures
 import time
 from app.utils.additional_helper.message_threading_helper import threadingHelper
+from app.utils.function_logging import log_function
 
 class messageThreading():
+    """This class generate multiple threads and addends mesage to system.log file"""
 
     def __init__(self):
         self.helper = threadingHelper()
 
+    @log_function
     def message_threading(self, payload : list[str]):
         start = time.perf_counter()
         no_of_threads = len(payload)

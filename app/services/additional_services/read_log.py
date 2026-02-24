@@ -1,9 +1,12 @@
 import os
 from app.utils.additional_helper.return_file import get_file_path
+from app.utils.function_logging import log_function
 
 class readLog:
+    """ This class read data from log in reverse order without reading entire file """
 
     @staticmethod
+    @log_function
     def read_log(limit : int):
         log_list = []
         curr = 0

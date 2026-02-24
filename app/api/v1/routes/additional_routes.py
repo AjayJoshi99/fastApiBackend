@@ -1,13 +1,17 @@
 from fastapi import APIRouter
 from app.api.v1.schemas.additional_schemas import ( CreateFileResponse, AppendMesssageResponse, 
                                                    AppendMessageRequest, ReadLogResponse, 
-                                                   MultithreadingRequest, MultithreadingResponse )
+                                                   MultithreadingRequest, MultithreadingResponse,
+                                                    MultiprocessResponse,
+                                                    SyncResponse, 
+                                                     AsyncResponse )
 from app.services.additional_services.create_file_services import createFile
 from app.services.additional_services.append_message import appendMessage
 from app.services.additional_services.read_log import readLog
 from app.services.additional_services.blocking_simulation import blockingSimulation
 from app.services.additional_services.nonblocking_simulation import nonblockingSimulation
 from app.services.additional_services.message_threading import messageThreading
+from app.services.additional_services.compute_multiprocessing import computeMultiprocessing
 
 
 additional_router = APIRouter()
@@ -27,17 +31,21 @@ def read_log(limit : int = 50):
     return readLog().read_log(limit)
 
 
-@additional_router.get("/simulation/sync-wait")
+@additional_router.get("/simulation/sync-wait", response_model=SyncResponse)
 def blocking_simulation():
-    blockingSimulation().blocking_simulation()
-    return {"message" : "Task completed successfully in 5 seconds"}
+    return blockingSimulation().blocking_simulation()
 
-@additional_router.get("/simulation/async-wait")
+
+@additional_router.get("/simulation/async-wait", response_model=AsyncResponse)
 async def nonblocking_simulation():
-    nonblockingSimulation().nonblocking_simulation()
-    return {"message" : "Task completed successfully in 5 seconds"}
+    return nonblockingSimulation().nonblocking_simulation()
 
 
 @additional_router.post("/logs/append-threaded", response_model=MultithreadingResponse)
 async def message_multithreading(payload : MultithreadingRequest):
     return messageThreading().message_threading(payload.message)
+
+
+@additional_router.get("/compute/primes/{limit}", response_model=MultiprocessResponse)
+async def compute_multiprocessing(limit : int = 1000000):
+    return computeMultiprocessing().compute_processing(limit)
