@@ -4,4 +4,5 @@ app/logs
 app.db
 /app.db
 app/storage/system.log
-
+app/storage/
+app.db
