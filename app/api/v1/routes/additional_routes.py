@@ -38,7 +38,8 @@ def blocking_simulation():
 
 @additional_router.get("/simulation/async-wait", response_model=AsyncResponse)
 async def nonblocking_simulation():
-    return nonblockingSimulation().nonblocking_simulation()
+    result = await nonblockingSimulation().nonblocking_simulation()
+    return result
 
 
 @additional_router.post("/logs/append-threaded", response_model=MultithreadingResponse)

@@ -1,4 +1,5 @@
 import time
+import asyncio
 
 class syncAsyncHelper:
     """ This class provide async and sunc functions """
@@ -7,4 +8,4 @@ class syncAsyncHelper:
         time.sleep(5)
 
     async def non_blocking_simulation(self):
-         await time.sleep(5)
+         await asyncio.sleep(5)
