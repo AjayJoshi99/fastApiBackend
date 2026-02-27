@@ -3,6 +3,6 @@ app/logs
 *__pycache__
 app.db
 /app.db
-app/storage/system.log
 app/storage/
 app.db
+app/__pycache__/main.cpython-310.pyc
