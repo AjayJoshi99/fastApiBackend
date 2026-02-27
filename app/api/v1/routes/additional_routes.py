@@ -18,7 +18,7 @@ from app.repositories.additional_route_repo import AdditionalRouteRepo
 
 additional_router = APIRouter()
 
-@additional_router.post("/logs/create", response_model=CreateFileResponse)
+@additional_router.get("/logs/create", response_model=CreateFileResponse)
 def create_file():
     start = time.perf_counter()
     result = createFile().create_file()
