@@ -85,6 +85,7 @@ def seed_db(db: Session):
     inventory = []
     for store in [store1, store2]:
         for product in products:
+            random.seed(42)
             qty = random.randint(20, 50)
             inventory.append(
                 Inventory(
@@ -98,7 +99,9 @@ def seed_db(db: Session):
 
     # ORDERS 
     for customer in customers:
+        random.seed(42)
         for _ in range(random.randint(1, 3)):
+            random.seed(42)
             store = random.choice([store1, store2])
 
             order = Order(
@@ -112,9 +115,11 @@ def seed_db(db: Session):
             total = Decimal("0.00")
             order_items = []
 
+            random.seed(42)
             selected_products = random.sample(products, k=random.randint(1, 3))
 
             for prod in selected_products:
+                random.seed(42)
                 qty = random.randint(1, 5)
 
                 inv = db.query(Inventory).filter(

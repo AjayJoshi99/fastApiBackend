@@ -68,14 +68,18 @@ def test_get_customer():
     response = client.get("/api/v1/customers")
     assert response.status_code == 200
     result = response.json()
-    assert len(result) == 4
+    assert result[0]['customer_name'] == "Charlie Brown"
+    assert result[1]['customer_name'] == "Lucy Van" 
+    assert result[2]['customer_name'] == "Linus Van"
+    assert result[3]['customer_name'] == "Snoopy Dog"
 
 
 def test_get_store():
     response = client.get("/api/v1/stores")
     assert response.status_code == 200
     result = response.json()
-    assert len(result) == 2
+    assert result[0]['store_name'] == "Downtown Store"
+    assert result[1]['store_name'] == "Uptown Store"
 
 
 def test_create_store():
@@ -91,7 +95,7 @@ def test_insert_stores_inventory():
     assert response.status_code == 200
     result = response.json()
     assert len(result) > 1
-    # assert result['quantity'] == 46
+    assert result['quantity'] == 128
 
 
 def test_get_stores_inventory():
@@ -99,8 +103,7 @@ def test_get_stores_inventory():
     response = client.get(f"/api/v1/stores/{store_id}/inventory")
     assert response.status_code == 200
     result = response.json()
-    assert len(result) > 1
-
+    assert len(result) == 4
 
 
 def test_order():
@@ -122,6 +125,8 @@ def test_sales_per_store():
     assert response.status_code == 200
     result = response.json()
     assert len(result) == 2
+    assert result[0]['store_name'] == "Downtown Store"
+    assert result[0]['total_sales'] == 16200.0
 
 
 def test_top_product():
@@ -129,7 +134,7 @@ def test_top_product():
     assert response.status_code == 200 
     result = response.json()
     assert len(result) > 1
-    # assert result[0]["product_name"] == "Mouse"
+    assert result[0]["product_name"] == "Laptop"
 
 
 def test_inactive_customer():
@@ -144,6 +149,8 @@ def test_top_customer():
     assert  response.status_code == 200
     result = response.json()
     assert len(result) > 1
+    assert result[0]['customer_name'] == "Snoopy Dog"
+    assert result[0]['total_spent'] == 4050
 
 
 def test_low_stock():
@@ -158,4 +165,6 @@ def test_supplier_revenue():
     assert response.status_code == 200
     result = response.json()
     assert len(result) > 1
+    assert result[0]['supplier_name'] == "Acme Corp"
+    assert result[0]['total_revenue'] == 12600
 

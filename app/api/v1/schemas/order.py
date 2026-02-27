@@ -7,7 +7,9 @@ from app.api.v1.schemas.order_item import OrderItemCreate, OrderItemResponse
 
 
 class OrderCreate(BaseModel):
+    random.seed(42)
     store_id: int =  random.randint(1, 2)
+    random.seed(42)
     customer_id: int = random.randint(1, 4)
     items: List[OrderItemCreate]
 
