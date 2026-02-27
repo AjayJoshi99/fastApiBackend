@@ -14,7 +14,7 @@ from app.services.additional_services.blocking_simulation import blockingSimulat
 from app.services.additional_services.nonblocking_simulation import nonblockingSimulation
 from app.services.additional_services.message_threading import messageThreading
 from app.services.additional_services.compute_multiprocessing import computeMultiprocessing
-from app.repositories.additional_route_repo import AdditionalRouteRepo
+from app.services.additional_services.log_create import logService
 
 additional_router = APIRouter()
 
@@ -23,7 +23,7 @@ def create_file():
     start = time.perf_counter()
     result = createFile().create_file()
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Sync",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Sync", str(datetime.now())[:22])
     return result
 
 
@@ -32,7 +32,7 @@ def append_message(message: AppendMessageRequest ):
     start = time.perf_counter()
     result = appendMessage().append_message(message.message)
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Sync",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Sync",str(datetime.now())[:22])
     return result
 
 
@@ -41,7 +41,7 @@ def read_log(limit : int = 50):
     start = time.perf_counter()
     result = readLog().read_log(limit)
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Sync",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Sync",str(datetime.now())[:22])
     return result
 
 
@@ -50,7 +50,7 @@ def blocking_simulation():
     start = time.perf_counter()
     result = blockingSimulation().blocking_simulation()
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Sync",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Sync",str(datetime.now())[:22])
     return result
 
 
@@ -59,7 +59,7 @@ async def nonblocking_simulation():
     start = time.perf_counter()
     result = await nonblockingSimulation().nonblocking_simulation()
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Async",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Async",str(datetime.now())[:22])
     return result
 
 
@@ -68,7 +68,7 @@ async def message_multithreading(payload : MultithreadingRequest):
     start = time.perf_counter()
     result = messageThreading().message_threading(payload.message)
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Multithreading",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Multithreading",str(datetime.now())[:22])
     return result
 
 
@@ -77,5 +77,5 @@ async def compute_multiprocessing(limit : int = 1000000):
     start = time.perf_counter()
     result = computeMultiprocessing().compute_processing(limit)
     finish = time.perf_counter()
-    AdditionalRouteRepo().add_log(finish-start, "Multiprocessing",str(datetime.now())[:22])
+    logService().log_service(finish-start, "Multiprocessing",str(datetime.now())[:22])
     return result
