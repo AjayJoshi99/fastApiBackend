@@ -4,19 +4,15 @@
     git clone https://github.com/ajay-joshi-python-ak/Backend_assignment.git
     cd Backend_assignment
 
-    python3 -m venv venv
-    source venv/bin/activate
-
-    pip install -r requirements.txt
+    uv sync
 
 ### Run Server
 
-    uvicorn app.main:app --reload
+    uv run main.py
 
 Server runs at:
 
     http://127.0.0.1:8000
-    http://127.0.0.1:8000/docs
 
 ### Run DSA tests
 
