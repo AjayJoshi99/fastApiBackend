@@ -8,7 +8,12 @@ class CustomerService:
 
     @log_function
     def create_customer(self, customer_data):
-        return self.repo.create_customer(customer_data)
+        try : 
+            with self.db.begin():
+                return self.repo.create_customer(customer_data)
+        except Exception as e:
+            self.db.rollback()
+            raise e
 
     @log_function
     def get_all_customers(self):

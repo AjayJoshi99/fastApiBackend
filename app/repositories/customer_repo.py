@@ -10,8 +10,8 @@ class CustomerRepository:
         try:
             customer = Customer(**customer_data.model_dump())
             self.db.add(customer)
-            self.db.commit()
-            self.db.refresh(customer)
+            # self.db.commit()
+            # self.db.refresh(customer)
             return customer
 
         except IntegrityError:

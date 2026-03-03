@@ -11,21 +11,25 @@ class InventoryService:
 
     @log_function
     def add_inventory_service(self,  store_id, data):
-        store = self.db.query(Store).get(store_id)
-        if not store:
-            raise HTTPException(status_code=404, detail="Store not found")
+        try : 
+            with self.db.begin():
+                store = self.db.query(Store).get(store_id)
+                if not store:
+                    raise HTTPException(status_code=404, detail="Store not found")
 
-        product = self.db.query(Product).get(data.product_id)
-        if not product:
-            raise HTTPException(status_code=404, detail="Product not found")
+                product = self.db.query(Product).get(data.product_id)
+                if not product:
+                    raise HTTPException(status_code=404, detail="Product not found")
 
-        inventory = self.repo.get_inventory(store_id, data.product_id)
+                inventory = self.repo.get_inventory(store_id, data.product_id)
 
-        if inventory:
-            return self.repo.update_inventory_quantity(inventory, data.quantity)
+                if inventory:
+                    return self.repo.update_inventory_quantity(inventory, data.quantity)
 
-        return self.repo.create_inventory(store_id, data)
-
+                return self.repo.create_inventory(store_id, data)
+        except Exception as e:
+            self.db.rollback()
+            raise e
 
     @log_function
     def list_inventory_by_store_service(self, store_id):

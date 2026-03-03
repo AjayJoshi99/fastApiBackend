@@ -10,7 +10,7 @@ class createFile:
         if os.path.exists("app/storage/system.log") : 
             return {"message" : "File already exists"}
         
-        os.mkdir("app/storage")
+        os.makedirs("app/storage", exist_ok=True)
 
         with open("app/storage/system.log", 'w') as file : 
             pass 

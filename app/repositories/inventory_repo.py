@@ -21,8 +21,8 @@ class InventoryRepository:
                 quantity=data.quantity
             )
             self.db.add(inventory)
-            self.db.commit()
-            self.db.refresh(inventory)
+            # self.db.commit()
+            # self.db.refresh(inventory)
             return inventory
 
         except IntegrityError:
@@ -35,8 +35,8 @@ class InventoryRepository:
 
     def update_inventory_quantity(self, inventory, quantity):
         inventory.quantity += quantity
-        self.db.commit()
-        self.db.refresh(inventory)
+        # self.db.commit()
+        # self.db.refresh(inventory)
         return inventory
 
     def get_inventory_by_store(self, store_id):

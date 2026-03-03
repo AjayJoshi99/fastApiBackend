@@ -5,8 +5,8 @@ from app.db.models.additional_route_model import SystemLogMetadata
 from app.db.database_connection import get_db
 
 class AdditionalRouteRepo():
-    def __init__(self):
-        self.db = next(get_db())
+    def __init__(self, db : Session):
+        self.db = db
 
     def add_log(self, execution: float, type: str, timestamp : str):
         try: 

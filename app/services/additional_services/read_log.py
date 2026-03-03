@@ -11,6 +11,10 @@ class readLog:
         log_list = []
         curr = 0
         with open(get_file_path(), "rb") as file:
+            file_size = os.path.getsize(get_file_path())
+    
+            if file_size == 0:
+                return {"total_line_returned": 0, "log_list": []}
             try :
                 file.seek(-2, 2) 
 

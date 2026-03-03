@@ -13,7 +13,7 @@ class AnalyticalRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    # retursn total sales per store
+    # returns total sales per store
     def sales_per_store(self):
         return (
             self.db.query(

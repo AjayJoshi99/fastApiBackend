@@ -10,8 +10,9 @@ class StoreRepository:
         try:
             store = Store(**store_data.model_dump())
             self.db.add(store)
-            self.db.commit()
-            self.db.refresh(store)
+            # self.db.commit()
+            # self.db.refresh(store)
+            self.db.flush()  
             return store
 
         except IntegrityError:
