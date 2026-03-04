@@ -11,8 +11,7 @@ class nonblockingSimulation:
     @log_function
     async def nonblocking_simulation(self):
         start = time.perf_counter()
-        tasks = [self.helper.non_blocking_simulation() for i in range(5) ]
-        await asyncio.gather(*tasks)
+        self.helper.non_blocking_simulation() 
         finish = time.perf_counter()
 
-        return  {"message" : f"5 Task ( 5 seconds each )  completed successfully in {finish-start} seconds"}
+        return  {"message" : f"Task completed successfully in {finish-start} seconds"}

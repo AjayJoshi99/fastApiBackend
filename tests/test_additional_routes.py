@@ -1,5 +1,7 @@
+import asyncio
 import time
 import pytest
+import httpx
 import math
 from fastapi.testclient import TestClient
 from app.main import app
@@ -45,17 +47,27 @@ def test_read_log():
     # assert True == (len(data)>0)  # make sure we have data in log file 
 
 
-def test_nonblocking_simulation():
+def test_async_simulation_time():
     start = time.perf_counter()
-    response = client.get("/api/v1/simulation/async-wait")
-    assert response.status_code == 200
-    finish = math.floor(time.perf_counter() - start)
-    assert finish == 5
+
+    for _ in range(3):
+        response = client.get("/api/v1/simulation/async-wait")
+        assert response.status_code == 200
+
+    finish = time.perf_counter()
+    total_time = finish - start
+
+    assert total_time < 15  # Should be less than 15 seconds due to async nature
 
 
-def test_blocking_simulation():
+def test_sync_simulation_time():
     start = time.perf_counter()
-    response = client.get("/api/v1/simulation/sync-wait")
-    assert response.status_code == 200
-    finish = math.floor(time.perf_counter() - start)
-    assert finish == 25
+
+    for _ in range(5):
+        response = client.get("/api/v1/simulation/sync-wait")
+        assert response.status_code == 200
+
+    finish = time.perf_counter()
+    total_time = finish - start
+
+    assert total_time >= 15

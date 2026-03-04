@@ -168,3 +168,23 @@ def test_supplier_revenue():
     assert result[0]['supplier_name'] == "Acme Corp"
     assert result[0]['total_revenue'] == 12600
 
+
+def test_order_rollback():
+    data = {
+            "store_id": 1,
+            "customer_id": 1,
+            "items": [
+                {
+                "product_id": 1,
+                "quantity": 10
+                }, 
+            {
+                "product_id": 1,
+                "quantity": 29
+                }
+            ]
+            }
+    response = client.post("/api/v1/orders" , json = data)
+    assert response.status_code == 400
+    result = response.json()
+    assert result['detail'] == "Insufficient stock for product 1"

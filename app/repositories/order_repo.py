@@ -1,5 +1,5 @@
 from decimal import Decimal
-from http.client import HTTPException
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from app.db.models.inventory import Inventory
 from app.db.models.product import Product
@@ -106,6 +106,6 @@ class OrderRepository:
                 # self.db.refresh(order)
 
                 return order
-            except Exception as e:
+            except HTTPException as e:
                 self.db.rollback()
                 raise e

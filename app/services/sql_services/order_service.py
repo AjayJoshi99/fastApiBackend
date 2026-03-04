@@ -14,9 +14,5 @@ class OrderService:
 
     @log_function
     def create_order(self, order_data):
-        try:
-            with self.db.begin():
-                return self.repo.create_product_orders(order_data)
-        except Exception:
-            self.db.rollback()
-            raise Exception("Failed to create order")
+        with self.db.begin():
+            return self.repo.create_product_orders(order_data)

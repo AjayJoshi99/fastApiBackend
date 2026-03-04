@@ -11,9 +11,8 @@ class blockingSimulation:
     def blocking_simulation(self):
         start = time.perf_counter()
 
-        for i in range(5):
-            self.helper.blocking_simulation()
+        self.helper.blocking_simulation()
 
         finish = time.perf_counter()
 
-        return  {"message" : f"5 Task ( 5 seconds each ) completed successfully in {finish-start} seconds"}
+        return  {"message" : f"Task completed successfully in {finish-start} seconds"}
