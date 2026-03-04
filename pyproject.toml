@@ -29,3 +29,8 @@ dependencies = [
     "typing-inspection==0.4.2",
     "uvicorn[standard]>=0.41.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest-cov>=7.0.0",
+]
